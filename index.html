@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হাজীগঞ্জ ডিজিটাল হেলথ গাইড | সেরা ডাক্তার ও হাসপাতাল</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #006400;
+            --secondary: #ffd700;
+            --sidebar-width: 260px;
+            --bg: #f0f7f0;
+            --white: #ffffff;
+            --bkash: #d12053;
+        }
+
+        body { font-family: 'Hind Siliguri', sans-serif; margin: 0; background-color: var(--bg); overflow-x: hidden; }
+
+        /* সাইডবার */
+        .sidebar {
+            height: 100%; width: 0; position: fixed; z-index: 1000;
+            top: 0; left: 0; background-color: #111; overflow-x: hidden;
+            transition: 0.5s; padding-top: 60px;
+        }
+        .sidebar a {
+            padding: 15px 25px; text-decoration: none; font-size: 18px;
+            color: #818181; display: block; transition: 0.3s; border-bottom: 1px solid #222;
+        }
+        .sidebar a:hover { color: #fff; background: var(--primary); }
+        .sidebar .closebtn { position: absolute; top: 0; right: 25px; font-size: 36px; color: white; cursor: pointer; }
+
+        /* মেইন কন্টেন্ট */
+        #main { transition: margin-left .5s; }
+        
+        .top-nav {
+            background: var(--primary); color: white; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 900; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .open-btn { font-size: 22px; cursor: pointer; background: none; border: none; color: white; }
+
+        /* কভার সেকশন */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #004d00 100%);
+            color: white; padding: 80px 20px; text-align: center;
+            border-bottom: 8px solid var(--secondary); border-radius: 0 0 50px 50px;
+        }
+        .hero h1 { font-size: 2.5em; margin: 0; }
+        .search-box {
+            margin-top: 25px; width: 90%; max-width: 500px; padding: 15px 25px;
+            border-radius: 35px; border: none; font-size: 1.1em; outline: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        /* ড্যাশবোর্ড কার্ড */
+        .dashboard-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px; margin-top: -50px; margin-bottom: 40px;
+        }
+        .dash-card {
+            background: white; padding: 20px; border-radius: 15px;
+            text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--primary);
+        }
+        .dash-card i { font-size: 28px; color: var(--primary); margin-bottom: 10px; }
+
+        /* লিস্টিং কার্ড */
+        .card {
+            background: white; border-radius: 20px; padding: 20px;
+            margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative; border-left: 6px solid var(--primary);
+        }
+        .verified { position: absolute; top: 15px; right: 15px; color: #1877F2; font-weight: bold; font-size: 0.9em; }
+
+        /* পেমেন্ট বক্স */
+        .payment-box {
+            background: #fff; border: 2px dashed var(--bkash);
+            padding: 30px; border-radius: 25px; text-align: center; margin-top: 40px;
+        }
+        .bkash-btn {
+            background: var(--bkash); color: white; padding: 15px 30px;
+            border-radius: 30px; text-decoration: none; display: inline-block;
+            font-weight: bold; margin-top: 15px; font-size: 1.1em;
+            box-shadow: 0 4px 10px rgba(209, 32, 83, 0.3);
+        }
+
+        .footer { text-align: center; padding: 50px; background: #111; color: #888; margin-top: 60px; }
+        .footer a { color: var(--secondary); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div id="mySidebar" class="sidebar">
+    <span class="closebtn" onclick="closeNav()">×</span>
+    <a href="#"><i class="fas fa-chart-line"></i> ইনসাইট (Insights)</a>
+    <a href="#"><i class="fas fa-user-circle"></i> প্রোফাইল ম্যানেজ</a>
+    <a href="#"><i class="fas fa-plus-square"></i> নতুন চেম্বার যুক্ত করুন</a>
+    <a href="#"><i class="fas fa-wallet"></i> পেমেন্ট হিস্ট্রি</a>
+    <a href="mailto:shahshamim040@gmail.com"><i class="fas fa-headset"></i> হেল্প সেন্টার</a>
+</div>
+
+<div id="main">
+    <div class="top-nav">
+        <button class="open-btn" onclick="openNav()">☰ মেনু</button>
+        <div style="font-weight: bold; font-size: 1.2em;">HAJIGANJ HEALTH</div>
+        <a href="https://wa.me/8801766888694" style="color: white; text-decoration: none;"><i class="fas fa-lock"></i> লগইন</a>
+    </div>
+
+    <div class="hero">
+        <h1>হাজীগঞ্জ ডিজিটাল হেলথ গাইড</h1>
+        <p>সঠিক ডাক্তার ও উন্নত চিকিৎসা এখন এক জায়গায়</p>
+        <input type="text" class="search-box" placeholder="ডাক্তার বা স্পেশালিটি সার্চ করুন...">
+    </div>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="dash-card">
+                <i class="fas fa-users"></i>
+                <h3>১৫০০+</h3>
+                <p>মাসিক ভিজিটর</p>
+            </div>
+            <div class="dash-card">
+                <i class="fas fa-user-md"></i>
+                <h3>৫০+</h3>
+                <p>সেরা ডাক্তার</p>
+            </div>
+            <div class="dash-card">
+                <i class="fas fa-hospital"></i>
+                <h3>১২+</h3>
+                <p>হাসপাতাল</p>
+            </div>
+        </div>
+
+        <h2><i class="fas fa-star" style="color: var(--secondary);"></i> আমাদের ভেরিফাইড ডাক্তারগণ</h2>
+        
+        <div class="card">
+            <span class="verified"><i class="fas fa-check-circle"></i> ভেরিফাইড</span>
+            <div class="doc-info">
+                <h3 style="margin: 0; color: var(--primary);">ডা. মো: সাইফুল ইসলাম (সাইফ)</h3>
+                <p><strong>মেডিসিন ও বক্ষব্যাধি বিশেষজ্ঞ</strong></p>
+                <p><i class="fas fa-map-marker-alt"></i> নিউ মেডিনোভা ডিজিটাল মেডিকেল সেন্টার, হাজীগঞ্জ</p>
+                <a href="tel:01302020147" style="display:inline-block; margin-top:10px; background:var(--primary); color:white; padding:10px 20px; border-radius:10px; text-decoration:none; font-weight:bold;">কল করুন</a>
+            </div>
+        </div>
+
+        <div class="payment-box">
+            <h2 style="margin-top: 0; color: var(--bkash);">আপনার চেম্বার বা হাসপাতাল লিস্টেড করুন</h2>
+            <p>আপনার প্রোফাইল ভেরিফাইড করতে এবং ড্যাশবোর্ড এক্সেস পেতে নিচের নম্বরে পেমেন্ট করুন।</p>
+            
+            <div style="background: #fff5f8; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <div style="font-size: 1.1em; margin-bottom: 10px;">বিকাশ পার্সোনাল নম্বর:</div>
+                <div style="font-size: 1.8em; color: var(--bkash); font-weight: 700;">+880 1408-681530</div>
+                <div style="font-size: 1.3em; margin-top: 10px; font-weight: bold;">রেজিস্ট্রেশন ফি: ২,০০০৳</div>
+            </div>
+
+            <a href="https://wa.me/8801766888694?text=আমি ২ হাজার টাকা পেমেন্ট করেছি, একাউন্ট খুলতে চাই" class="bkash-btn">
+                <i class="fas fa-money-bill-wave"></i> পেমেন্ট কনফার্ম ও একাউন্ট খুলুন
+            </a>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #666;">*একবার পেমেন্ট করলে আজীবনের জন্য লিস্টিং ফ্রি ও ভেরিফাইড ব্যাজ।</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 হাজীগঞ্জ হেলথ গাইড | সকল অধিকার সংরক্ষিত</p>
+        <p>ইমেইল: <a href="mailto:shahshamim040@gmail.com">shahshamim040@gmail.com</a></p>
+        <p style="margin-top: 15px; color: var(--secondary);">ডিজাইন ও ডেভেলপমেন্ট: শামীম</p>
+    </div>
+</div>
+
+<script>
+    function openNav() {
+        document.getElementById("mySidebar").style.width = "var(--sidebar-width)";
+        document.getElementById("main").style.marginLeft = "var(--sidebar-width)";
+    }
+    function closeNav() {
+        document.getElementById("mySidebar").style.width = "0";
+        document.getElementById("main").style.marginLeft= "0";
+    }
+</script>
+
+</body>
+</html>
